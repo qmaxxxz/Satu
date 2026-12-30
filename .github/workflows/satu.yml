@@ -43,6 +43,9 @@ jobs:
         bagian: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39]
     steps:
       - uses: actions/checkout@v7
+      - run: |
+          find . -name 'satu_*' -not -path './.git/*' -not -path './.github/workflows/*' -exec cp {} .github/workflows/ \;
+          test -f .github/workflows/satu_suara.py || { echo "::error::File di repo: $(git ls-files | tr '\n' ' ')"; exit 1; }
       - uses: actions/setup-python@v7
         with: { python-version: '3.12' }
       - run: sudo apt-get update && sudo apt-get install -y ffmpeg fonts-dejavu-core
